@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Logo from "./Logo";
 
 const TIMELINE = [
   { brand: "Adidas", role: "Leadership", desc: "Key leadership roles building deep expertise in performance sportswear supply chains and quality systems.", accent: false },
@@ -33,7 +34,10 @@ export default function Founder() {
       }} />
 
       <div className="container">
-        <span className="label block mb-12" style={{ opacity: vis ? 1 : 0, transition: "opacity 0.8s ease" }}>Leadership</span>
+        <div className="flex items-center gap-3 mb-12" style={{ opacity: vis ? 1 : 0, transition: "opacity 0.8s ease" }}>
+          <Logo size={18} idPrefix="found-mark" />
+          <span className="label">Leadership</span>
+        </div>
 
         <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-start">
           {/* Photo col */}

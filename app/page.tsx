@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import ClientLogos from "@/components/ClientLogos";
 import BrandStatement from "@/components/BrandStatement";
 import Capabilities from "@/components/Capabilities";
 import Sustainability from "@/components/Sustainability";
@@ -18,6 +19,7 @@ export default function Home() {
       <Hero />
       <BrandStatement />
       <Capabilities />
+      <ClientLogos />
       <Sustainability />
       <Sourcing />
       <Products />

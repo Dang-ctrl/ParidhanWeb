@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface Props {
   text?: string;
@@ -47,9 +47,23 @@ export default function CurvedMarquee({
     return () => cancelAnimationFrame(rafRef.current);
   }, [speed]);
 
+  const [responsiveRadius, setResponsiveRadius] = useState(radius);
+
+  useEffect(() => {
+    const update = () => {
+      const w = window.innerWidth;
+      if (w < 480) setResponsiveRadius(radius * 0.55);
+      else if (w < 768) setResponsiveRadius(radius * 0.85);
+      else setResponsiveRadius(radius);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [radius]);
+
   const cx = 0;
   const cy = 0;
-  const r = radius;
+  const r = responsiveRadius;
   const pathD = `M ${cx},${cy - r} A ${r},${r} 0 1 1 ${cx - 0.001},${cy - r}`;
   const pathId = pathIdRef.current;
 
@@ -57,6 +71,8 @@ export default function CurvedMarquee({
   const fullText = text.repeat(4);
 
   const size = (r + 40) * 2;
+
+  const gradId = `${pathId}-grad`;
 
   return (
     <div
@@ -66,13 +82,20 @@ export default function CurvedMarquee({
     >
       <svg
         className="no-transition"
-        width={size}
-        height={size}
+        width="100%"
+        height="100%"
         viewBox={`${cx - r - 40} ${cy - r - 40} ${size} ${size}`}
-        style={{ overflow: "visible", userSelect: "none", flexShrink: 0 }}
+        style={{ overflow: "visible", userSelect: "none", maxWidth: "600px" }}
       >
         <defs>
           <path id={pathId} d={pathD} />
+          <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="var(--brand-pink)" />
+            <stop offset="25%" stopColor="var(--brand-cyan)" />
+            <stop offset="50%" stopColor="var(--brand-purple)" />
+            <stop offset="75%" stopColor="var(--brand-yellow)" />
+            <stop offset="100%" stopColor="var(--brand-pink)" />
+          </linearGradient>
         </defs>
         {/* Static decorative ring */}
         <circle
@@ -80,10 +103,21 @@ export default function CurvedMarquee({
           cy={cy}
           r={r}
           fill="none"
-          stroke={color || "var(--green)"}
+          stroke={color || "var(--brand-pink)"}
           strokeWidth="0.5"
-          opacity="0.25"
+          opacity="0.15"
         />
+
+        {/* Central Logo */}
+        <image
+          href="/frames/Plogo.png"
+          x="-35"
+          y="-35"
+          width="70"
+          height="70"
+          opacity="1"
+        />
+
         {/* Rotating text */}
         <g ref={groupRef} transform="rotate(0)">
           <text
@@ -91,8 +125,8 @@ export default function CurvedMarquee({
               fontSize: `${fontSize}px`,
               fontFamily: "var(--font-mono)",
               letterSpacing: "0.22em",
-              fill: color || "var(--green)",
-              opacity: 0.7,
+              fill: `url(#${gradId})`,
+              opacity: 0.9,
             }}
           >
             <textPath href={`#${pathId}`} startOffset="0%">

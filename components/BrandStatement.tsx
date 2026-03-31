@@ -38,7 +38,7 @@ export default function BrandStatement() {
             <span
               className="block mb-6"
               style={{
-                width: "40px", height: "1px", background: "var(--green)",
+                width: "40px", height: "1px", background: "var(--brand-pink)",
                 opacity: vis ? 0.6 : 0,
                 transition: "opacity 0.8s ease",
               }}
@@ -106,7 +106,7 @@ export default function BrandStatement() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "10px",
-                color: "var(--green)",
+                color: "var(--brand-cyan)",
                 fontSize: "13px",
                 letterSpacing: "0.08em",
                 textDecoration: "none",

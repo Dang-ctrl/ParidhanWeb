@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import HorizontalMarquee from "./HorizontalMarquee";
+import Logo from "./Logo";
 
 const CATS = [
   {
@@ -10,8 +11,8 @@ const CATS = [
     desc: "Technical activewear engineered for athletes. Moisture management, compression support, and four-way stretch — manufactured with precision at speed.",
     specs: ["4-way stretch", "Moisture-wicking", "Quick-dry", "Anti-odour"],
     fabrics: "rPET mesh · Recycled polyester · Nylon-spandex",
-    accent: "var(--gold)",
-    gridBg: "rgba(184,137,74,0.06)",
+    accent: "var(--brand-pink)",
+    gridBg: "rgba(233,78,119,0.06)",
     image: "/images/products-sportswear.png",
   },
   {
@@ -21,8 +22,8 @@ const CATS = [
     desc: "The crossover between performance and lifestyle. Premium finishes, elevated construction, and a fit that transitions from training to street.",
     specs: ["French terry", "Drop-shoulder", "Brushed interior", "Garment dye"],
     fabrics: "Cotton-modal · Recycled fleece · Bamboo blends",
-    accent: "var(--green)",
-    gridBg: "rgba(78,122,95,0.06)",
+    accent: "var(--brand-cyan)",
+    gridBg: "rgba(77,184,233,0.06)",
     image: "/images/products-athleisure.png",
   },
   {
@@ -32,8 +33,8 @@ const CATS = [
     desc: "High-compression tights with flatlock seaming and targeted support zones. Every millimetre engineered for alignment and recovery.",
     specs: ["High-waist", "Compression zones", "Flatlock seams", "UPF 50+"],
     fabrics: "Nylon-spandex · rPET lycra · Matte finish",
-    accent: "#7A96B8",
-    gridBg: "rgba(122,150,184,0.06)",
+    accent: "var(--brand-purple)",
+    gridBg: "rgba(142,124,195,0.06)",
     image: "/images/products-tights.png",
   },
   {
@@ -43,8 +44,8 @@ const CATS = [
     desc: "From technical outerwear to performance shorts — woven construction with precision cutting and clean finishing for demanding brands.",
     specs: ["Water-repellent", "Packable", "Ripstop", "Bonded seams"],
     fabrics: "Recycled nylon · Taslan · Technical wovens",
-    accent: "#B8A47A",
-    gridBg: "rgba(184,164,122,0.06)",
+    accent: "var(--brand-yellow)",
+    gridBg: "rgba(249,200,70,0.06)",
     image: "/images/products-wovens.png",
   },
 ];
@@ -95,7 +96,10 @@ export default function Products() {
             transition: "opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1)",
           }}
         >
-          <span className="label block mb-4">Product categories</span>
+          <div className="flex items-center gap-3 mb-4">
+            <Logo size={18} idPrefix="prod-mark" />
+            <span className="label">Product categories</span>
+          </div>
           <h2 className="display-md" style={{ color: "var(--text)" }}>
             What we
             <br />

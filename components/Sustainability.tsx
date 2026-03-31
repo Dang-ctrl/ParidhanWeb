@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import ThreadCanvas from "./ThreadCanvas";
 import CuttingPath from "./CuttingPath";
+import Logo from "./Logo";
 
 const STORIES = [
   {
@@ -259,7 +260,10 @@ export default function Sustainability() {
         }}
       >
         <div className="container">
-          <span className="label block mb-5">Sustainability story</span>
+          <div className="flex flex-col items-center mb-5">
+            <Logo size={20} idPrefix="sus-mark" style={{ marginBottom: '16px' }} />
+            <span className="label">Sustainability story</span>
+          </div>
           <h2
             className="display-md"
             style={{ color: "var(--text)", maxWidth: "500px", margin: "0 auto" }}

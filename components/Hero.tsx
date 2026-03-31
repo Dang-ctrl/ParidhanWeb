@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "./ThemeContext";
+import Logo from "./Logo";
 
 const TOTAL_FRAMES = 192;
 
@@ -149,11 +150,41 @@ export default function Hero() {
       <div className="hero-sticky">
         <canvas ref={canvasRef} className="hero-canvas no-transition" />
         <div className="hero-overlay no-transition" />
+        
+        {/* Brand Aura */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-30 no-transition">
+          <div style={{
+            position: 'absolute', top: '5%', left: '10%', width: '45%', height: '45%',
+            background: 'radial-gradient(circle, var(--brand-pink) 0%, transparent 70%)',
+            filter: 'blur(120px)',
+          }} />
+          <div style={{
+            position: 'absolute', bottom: '15%', right: '5%', width: '40%', height: '40%',
+            background: 'radial-gradient(circle, var(--brand-cyan) 0%, transparent 70%)',
+            filter: 'blur(120px)',
+          }} />
+          <div style={{
+            position: 'absolute', top: '40%', right: '20%', width: '30%', height: '30%',
+            background: 'radial-gradient(circle, var(--brand-purple) 0%, transparent 70%)',
+            filter: 'blur(80px)',
+            opacity: 0.5
+          }} />
+        </div>
+
         <div className="hero-bottom no-transition" />
 
         {/* Hero Content */}
         <div className="hero-content">
           <div className="container w-full mx-auto">
+            <div
+              style={{
+                marginBottom: "32px",
+                opacity: 0,
+                animation: "fade-up 1.2s cubic-bezier(0.16,1,0.3,1) 0.1s forwards",
+              }}
+            >
+              <Logo size={40} idPrefix="hero" />
+            </div>
 
             {/* Eyebrow */}
             <div

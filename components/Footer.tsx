@@ -1,4 +1,5 @@
 "use client";
+import Logo from "./Logo";
 import HorizontalMarquee from "./HorizontalMarquee";
 
 export default function Footer() {
@@ -15,8 +16,11 @@ export default function Footer() {
       <div className="container py-12">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-10">
           <div>
-            <div style={{ fontFamily: "var(--font-display)", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 300, letterSpacing: "0.16em", color: "var(--text)", lineHeight: 1, marginBottom: "10px" }}>PARIDHAN</div>
-            <p style={{ fontSize: "12px", fontFamily: "var(--font-mono)", letterSpacing: "0.1em", color: "var(--text3)", maxWidth: "300px", lineHeight: 1.7 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "15px" }}>
+              <Logo size={32} idPrefix="footer" />
+              <div style={{ fontFamily: "var(--font-display)", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 300, letterSpacing: "0.16em", color: "var(--text)", lineHeight: 1 }}>PARIDHAN</div>
+            </div>
+            <p style={{ fontSize: "14px", fontFamily: "var(--font-body)", color: "var(--text3)", maxWidth: "340px", lineHeight: 1.7, fontWeight: 300 }}>
               Transforming eco-conscious materials into high-performance garments for the next generation of brands.
             </p>
           </div>

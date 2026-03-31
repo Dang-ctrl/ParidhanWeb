@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import CurvedMarquee from "./CurvedMarquee";
+import Logo from "./Logo";
 
 export default function Contact() {
   const ref = useRef<HTMLDivElement>(null);
@@ -31,7 +32,10 @@ export default function Contact() {
 
           {/* Info col */}
           <div>
-            <span className="label gold block mb-4" style={{ opacity: vis ? 1 : 0, transition: "opacity 0.8s ease" }}>Get in touch</span>
+            <div className="flex items-center gap-3 mb-4" style={{ opacity: vis ? 1 : 0, transition: "opacity 0.8s ease" }}>
+              <Logo size={18} idPrefix="cont-mark" />
+              <span className="label">Get in touch</span>
+            </div>
             <h2
               className="display-md"
               style={{

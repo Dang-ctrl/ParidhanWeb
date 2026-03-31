@@ -38,6 +38,13 @@
 
   --grain: 0.028;
   --curve-radius: 280px;
+
+  /* Brand Palette (from Logo) */
+  --brand-pink:   #E94E77;
+  --brand-cyan:   #4DB8E9;
+  --brand-purple: #8E7CC3;
+  --brand-yellow: #F9C846;
+  --brand-green:  #68B04D;
 }
 
 [data-theme="light"] {
@@ -79,6 +86,7 @@ body {
   background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
+  width: 100%;
   -webkit-font-smoothing: antialiased;
   transition: background 0.45s cubic-bezier(0.4,0,0.2,1), color 0.45s cubic-bezier(0.4,0,0.2,1);
 }
@@ -162,7 +170,7 @@ canvas, svg, .no-transition, .no-transition * {
 
 .display-xl {
   font-family: var(--font-display);
-  font-size: clamp(64px, 10vw, 140px);
+  font-size: clamp(48px, 12vw, 140px);
   font-weight: 300;
   line-height: 0.92;
   letter-spacing: -0.03em;
@@ -198,7 +206,20 @@ canvas, svg, .no-transition, .no-transition * {
   margin: 0 auto;
   padding: 0 80px;
 }
+@media (max-width: 1024px) { .container { padding: 0 40px; } }
 @media (max-width: 768px) { .container { padding: 0 24px; } }
+@media (max-width: 480px) { .container { padding: 0 16px; } }
+
+.glass-dark {
+  background: rgba(8,8,9,0.72);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(230,228,223,0.08);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+[data-theme="light"] .glass-dark {
+  background: rgba(242,239,233,0.85);
+  border-color: rgba(24,24,26,0.1);
+}
 
 /* ═══════════════════════════════════════════════
    NAV
@@ -213,8 +234,8 @@ canvas, svg, .no-transition, .no-transition * {
   backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid var(--border);
   border-radius: 100px;
+  border-radius: 100px;
   padding: 12px 24px;
-  display: flex;
   align-items: center;
   gap: 32px;
   transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
@@ -242,7 +263,7 @@ canvas, svg, .no-transition, .no-transition * {
   left: 0;
   width: 0;
   height: 1px;
-  background: var(--green);
+  background: linear-gradient(90deg, var(--brand-pink), var(--brand-cyan));
   transition: width 0.35s cubic-bezier(0.16,1,0.3,1);
 }
 .nav-link:hover { color: var(--text); }
